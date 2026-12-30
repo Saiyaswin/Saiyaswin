@@ -1,4 +1,6 @@
-<!-- Upload profile-banner.gif and about-me.gif to the root of Saiyaswin/Saiyaswin. -->
+
+<!-- GitHub Profile — V3.2 Centered Animated Edition -->
+
 <p align="center">
   <img src="./profile-banner.gif" alt="Vechham Sai Yaswin — Data Science Consultant Intern, AI and ML Graduate" width="100%">
 </p>
@@ -88,6 +90,7 @@
 <h2 align="center">Featured Projects</h2>
 
 <h3 align="center">TeamFund Management System</h3>
+
 <p align="center">A full-stack financial management application for managing team contributions, payment verification, expenses, loans, member accounts and financial reports.</p>
 
 <p align="center"><strong>Stack:</strong> Python, FastAPI, MySQL, SQLAlchemy, Alembic</p>
@@ -121,11 +124,13 @@
 <h2 align="center">Professional Experience</h2>
 
 <h3 align="center">Rubixe – AI Solutions Company</h3>
+
 <p align="center"><strong>Data Science Consultant Intern</strong></p>
 
 <p align="center">Developing practical expertise in data preprocessing, exploratory data analysis, predictive modeling and machine learning solutions.</p>
 
 <h3 align="center">ApexPlanet Software Pvt. Ltd.</h3>
+
 <p align="center"><strong>Internship</strong></p>
 
 <p align="center">Worked on PHP-based web development projects, CRUD operations and authentication functionality.</p>
@@ -149,15 +154,24 @@
 <h2 align="center">GitHub Activity</h2>
 
 <p align="center">
- <a href="https://github.com/Saiyaswin">
-  <img src="https://github-readme-stats.vercel.app/api?username=Saiyaswin&show_icons=true&hide_border=true&bg_color=0B1424&title_color=55D9FA&text_color=E2F1FF&icon_color=55D9FA" alt="Saiyaswin's GitHub statistics" />
- </a>
- <a href="https://github.com/Saiyaswin?tab=repositories">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Saiyaswin&layout=compact&hide_border=true&bg_color=0B1424&title_color=55D9FA&text_color=E2F1FF" alt="Languages in Saiyaswin's public repositories" />
- </a>
+  <img src="https://raw.githubusercontent.com/Saiyaswin/Saiyaswin/profile-activity/profile-stats.svg" width="95%" alt="GitHub Statistics">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Saiyaswin/Saiyaswin/profile-activity/profile-languages.svg" width="95%" alt="Repository Languages">
+</p>
+
+---
+
+<h2 align="center">Contribution Activity</h2>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Saiyaswin/Saiyaswin/profile-activity/contribution-activity.svg" width="95%" alt="Animated GitHub Contribution Graph">
 </p>
 
 <p align="center"><a href="https://github.com/Saiyaswin#user-activity-overview">See my public contributions and activity →</a></p>
+
+---
 
 <h2 align="center">Let's Connect</h2>
 
