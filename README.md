@@ -1,33 +1,19 @@
-
-<h1 align="center">Hi 👋, I'm Vechham Sai Yaswin</h1>
-
-
-
-<h3 align="center">
-Data Science Consultant Intern @ Rubixe | AI & ML Graduate
-</h3>
-
+<!-- Upload profile-banner.gif to the root of Saiyaswin/Saiyaswin before replacing this README. -->
 <p align="center">
-  Building intelligent machine learning solutions,
-  data-driven applications and Python-based software.
+  <img src="./profile-banner.gif" alt="Vechham Sai Yaswin — Data Science Consultant Intern, AI and ML Graduate" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vechhamsaiyaswin/">
-    <img src="https://img.shields.io/badge/LinkedIn-Let's_Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
+  <a href="https://www.linkedin.com/in/vechhamsaiyaswin/"><img src="https://img.shields.io/badge/LinkedIn-CONNECT-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn"></a>
+  <a href="https://github.com/Saiyaswin?tab=repositories"><img src="https://img.shields.io/badge/GitHub-PROJECTS-0D1117?style=for-the-badge&logo=github&logoColor=white" alt="Explore GitHub projects"></a>
+  <a href="https://github.com/Saiyaswin"><img src="https://img.shields.io/badge/Profile-OPEN%20TO%20OPPORTUNITIES-087F8C?style=for-the-badge" alt="Open to opportunities"></a>
 </p>
-
----
 
 ## About Me
 
-I am an Artificial Intelligence and Machine Learning
-engineering graduate, currently working as a Data
-Science Consultant Intern at Rubixe – AI Solutions Company.
+I am an Artificial Intelligence and Machine Learning engineering graduate, currently working as a **Data Science Consultant Intern at Rubixe – AI Solutions Company**.
 
-My work focuses on machine learning, predictive analytics,
-computer vision, database management and backend development.
+My work focuses on machine learning, predictive analytics, computer vision, database management and backend development. I enjoy turning data into insights and building practical Python-based applications.
 
 - **Education:** B.Tech in AI & ML, Vel Tech, Chennai (2022–2026)
 - **Experience:** Rubixe and ApexPlanet Software Pvt. Ltd.
@@ -39,14 +25,42 @@ computer vision, database management and backend development.
 
 ## Technical Expertise
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Scikit Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+### Programming & Databases
+
+<p>
+  <img src="https://skillicons.dev/icons?i=py,r,php,mysql&theme=dark" alt="Python, R, PHP, MySQL" />
+  <img src="https://img.shields.io/badge/SQL-336791?style=for-the-badge" alt="SQL" />
+</p>
+
+### Data Science & Artificial Intelligence
+
+<p>
+  <img src="https://skillicons.dev/icons?i=sklearn&theme=dark" alt="Scikit-learn" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter Notebook" />
+</p>
+
+### Backend & Application Development
+
+<p>
+  <img src="https://skillicons.dev/icons?i=fastapi&theme=dark" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge" alt="SQLAlchemy" />
+  <img src="https://img.shields.io/badge/REST_APIs-087F8C?style=for-the-badge" alt="REST APIs" />
+</p>
+
+### Visualization & Development Tools
+
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,docker&theme=dark" alt="Git, GitHub, Docker" />
+  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge" alt="Power BI" />
+  <img src="https://img.shields.io/badge/Matplotlib-1769AA?style=for-the-badge" alt="Matplotlib" />
+  <img src="https://img.shields.io/badge/Seaborn-3776AB?style=for-the-badge" alt="Seaborn" />
+</p>
 
 | Area | Technologies & Skills |
-|---|---|
+| --- | --- |
 | Programming | Python, SQL, R, PHP |
 | Data Science | Pandas, NumPy, EDA, Feature Engineering |
 | AI & ML | Classification, Regression, CNN, Deep Learning, NLP |
@@ -59,118 +73,76 @@ computer vision, database management and backend development.
 
 ## Featured Projects
 
-### 01. TeamFund Management System
-
-A full-stack financial management application for managing
-team contributions, payment verification, expenses, loans,
-member accounts and financial reports.
+### TeamFund Management System
+A full-stack financial management application for managing team contributions, payment verification, expenses, loans, member accounts and financial reports.
 
 **Stack:** Python, FastAPI, MySQL, SQLAlchemy, Alembic
 
-[View Repository →](https://github.com/Saiyaswin/team-fund-management)
+[Explore repository →](https://github.com/Saiyaswin/team-fund-management)
 
-### 02. Rice Leaf Disease Detection
+| Administrator dashboard | Member dashboard |
+| :---: | :---: |
+| <a href="https://github.com/Saiyaswin/team-fund-management"><img src="https://raw.githubusercontent.com/Saiyaswin/team-fund-management/main/docs/screenshots/administrator-dashboard.png" alt="TeamFund administrator dashboard" width="360"></a> | <a href="https://github.com/Saiyaswin/team-fund-management"><img src="https://raw.githubusercontent.com/Saiyaswin/team-fund-management/main/docs/screenshots/member-dashboard.png" alt="TeamFund member dashboard" width="360"></a> |
 
-A computer vision project for identifying rice leaf
-diseases using deep learning. Explores CNN, MobileNetV2,
-EfficientNetB0 and ResNet50 architectures.
+### Other Selected Projects
 
-**Stack:** Python, Deep Learning, CNN, Transfer Learning
+| Project | Overview | Repository |
+| --- | --- | --- |
+| Rice Leaf Disease Detection | Computer vision project exploring CNN, MobileNetV2, EfficientNetB0 and ResNet50 for rice leaf disease classification. | [View project](https://github.com/Saiyaswin/Rice-Leaf-Disease_Detection) |
+| Telemedicine AI Symptom Chatbot | AI healthcare research prototype using machine learning, NLP and Streamlit. Presented at ICEI 2026. Not intended for clinical use. | [View project](https://github.com/Saiyaswin/Telemedicine-Chart-with-AI-Symptom-Chart-Bot) |
+| Bike Rental Prediction | Predicts daily bike rental demand using weather, seasonal and calendar data, feature engineering and ensemble regression. | [View project](https://github.com/Saiyaswin/Bike-Rental-Prediction-project) |
+| Portuguese Bank Marketing | Classification and campaign analytics project predicting customer subscriptions to bank term deposits. | [View project](https://github.com/Saiyaswin/Portuguese-Bank-Marketing) |
+| Safe Ride Platform | Work-in-progress ride, parcel and food delivery application using FastAPI, MySQL and JWT authentication. | [View project](https://github.com/Saiyaswin/safe-ride-platform) |
 
-[View Repository →](https://github.com/Saiyaswin/Rice-Leaf-Disease_Detection)
-
-### 03. Telemedicine AI Symptom Chatbot
-
-An AI-based healthcare assistance project focused on
-symptom classification and intelligent interaction.
-
-Presented as research at ICEI 2026.
-
-**Stack:** Python, Machine Learning, NLP, Streamlit
-
-[View Repository →](https://github.com/Saiyaswin/Telemedicine-Chart-with-AI-Symptom-Chart-Bot)
-
-### 04. Bike Rental Prediction
-
-A predictive modeling project that estimates daily bike
-rental demand using weather, seasonal and calendar data.
-
-**Stack:** Python, Pandas, Scikit-learn, Feature Engineering
-
-[View Repository →](https://github.com/Saiyaswin/Bike-Rental-Prediction-project)
-
-### 05. Portuguese Bank Marketing
-
-A machine learning classification project analyzing
-marketing campaign data to predict customer subscriptions
-to bank term deposits.
-
-**Stack:** Python, EDA, Classification, Model Evaluation
-
-[View Repository →](https://github.com/Saiyaswin/Portuguese-Bank-Marketing)
-
-### 06. Safe Ride Platform
-
-A Python-based application platform for ride,
-parcel and food delivery services.
-
-[View Repository →](https://github.com/Saiyaswin/safe-ride-platform)
+[Browse all repositories →](https://github.com/Saiyaswin?tab=repositories)
 
 ---
 
 ## Professional Experience
 
 ### Rubixe – AI Solutions Company
-
 **Data Science Consultant Intern**
 
-Developing practical expertise in data preprocessing,
-exploratory data analysis, predictive modeling
-and machine learning solutions.
+Developing practical expertise in data preprocessing, exploratory data analysis, predictive modeling and machine learning solutions.
 
 ### ApexPlanet Software Pvt. Ltd.
-
 **Internship**
 
-Worked on PHP-based web development projects,
-CRUD operations and authentication functionality.
-
----
+Worked on PHP-based web development projects, CRUD operations and authentication functionality.
 
 ## Education
 
-**Bachelor of Technology — Artificial Intelligence
-and Machine Learning**
+**Bachelor of Technology — Artificial Intelligence and Machine Learning**
 
-Vel Tech Rangarajan Dr. Sagunthala R&D Institute
-of Science and Technology, Chennai
+Vel Tech Rangarajan Dr. Sagunthala R&D Institute of Science and Technology, Chennai
 
 2022 – 2026
-
----
 
 ## Research & Academic Contribution
 
 **Telemedicine Chart with AI Symptom Chatbot**
 
-Research paper presented at the 3rd International
-Conference on Emerging Trends and Innovations
-in ICT (ICEI 2026).
+Research paper presented at the 3rd International Conference on Emerging Trends and Innovations in ICT (ICEI 2026).
 
 ---
+
+## GitHub Activity
+
+<p align="center">
+ <a href="https://github.com/Saiyaswin">
+  <img src="https://github-readme-stats.vercel.app/api?username=Saiyaswin&show_icons=true&hide_border=true&bg_color=0B1424&title_color=55D9FA&text_color=E2F1FF&icon_color=55D9FA" alt="Saiyaswin's GitHub statistics" />
+ </a>
+ <a href="https://github.com/Saiyaswin?tab=repositories">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Saiyaswin&layout=compact&hide_border=true&bg_color=0B1424&title_color=55D9FA&text_color=E2F1FF" alt="Languages in Saiyaswin's public repositories" />
+ </a>
+</p>
+
+[See my public contributions and activity →](https://github.com/Saiyaswin#user-activity-overview)
 
 ## Let's Connect
 
 [LinkedIn — Vechham Sai Yaswin](https://www.linkedin.com/in/vechhamsaiyaswin/)
 
-Open to professional opportunities, technical
-collaborations and meaningful real-world projects.
+Open to professional opportunities, technical collaborations and meaningful real-world projects.
 
-Open to professional opportunities, technical
-collaborations and meaningful real-world projects.
-
----
-
-<p align="center">
-  <i>Turning data into insights and ideas into real-world solutions.</i>
-</p>
+<p align="center"><strong>Turning data into insights and ideas into real-world solutions.</strong></p>
