@@ -1,0 +1,188 @@
+name: Generate profile activity
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate cards from GitHub API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          OUTPUT_DIR: ${{ runner.temp }}/profile-activity
+        run: |
+          python3 - <<'PY'
+          import json, os, math
+          from collections import Counter
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from xml.sax.saxutils import escape
+          from datetime import date
+          
+          QUERY = """
+          query($login: String!, $cursor: String) {
+            user(login: $login) {
+              login
+              followers { totalCount }
+              contributionsCollection {
+                contributionCalendar {
+                  totalContributions
+                  weeks { contributionDays { date contributionCount weekday } }
+                }
+              }
+              repositories(first: 100, after: $cursor, privacy: PUBLIC, ownerAffiliations: [OWNER]) {
+                totalCount
+                pageInfo { hasNextPage endCursor }
+                nodes {
+                  isFork stargazerCount
+                  languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
+                    edges { size node { name } }
+                  }
+                }
+              }
+            }
+          }
+          """
+          
+          def fetch(login, token):
+              nodes = []
+              cursor = None
+              first = None
+              while True:
+                  payload = json.dumps({"query": QUERY, "variables": {"login": login, "cursor": cursor}}).encode()
+                  request = Request("https://api.github.com/graphql", data=payload, headers={
+                      "Authorization": "Bearer " + token,
+                      "Content-Type": "application/json",
+                      "User-Agent": "profile-activity-generator",
+                  })
+                  with urlopen(request, timeout=40) as response:
+                      body = json.load(response)
+                  if body.get("errors"):
+                      raise RuntimeError("GitHub API query failed: " + "; ".join(str(e.get("message", "Unknown error"))[:160] for e in body["errors"]))
+                  user = body["data"]["user"]
+                  if not user:
+                      raise RuntimeError("GitHub user not found")
+                  if first is None:
+                      first = user
+                  repos = user["repositories"]
+                  nodes.extend(repos["nodes"])
+                  if not repos["pageInfo"]["hasNextPage"]:
+                      break
+                  cursor = repos["pageInfo"]["endCursor"]
+              first["repositories"]["nodes"] = nodes
+              return first
+          
+          BG="#091423"; PANEL="#101f32"; STROKE="#29465e"; WHITE="#eff7ff"; MUTED="#91a9c0"; CYAN="#56d9fa"
+          def text(x,y,value,size=15,fill=WHITE,weight=400,align="start"):
+              return f'<text x="{x}" y="{y}" font-family="Arial, sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" text-anchor="{align}">{escape(str(value))}</text>'
+          def rect(x,y,w,h,fill,rx=8,stroke=None):
+              return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"'+(f' stroke="{stroke}"' if stroke else '')+'/>'
+          def svg(w,h,title,contents):
+              return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img"><title>{escape(title)}</title>'+rect(1,1,w-2,h-2,BG,16,STROKE)+contents+'</svg>'
+          
+          def render(user, out):
+              out=Path(out); out.mkdir(parents=True,exist_ok=True)
+              repos=user["repositories"]
+              calendar=user["contributionsCollection"]["contributionCalendar"]
+              counts=[("PUBLIC REPOSITORIES",repos["totalCount"]),("STARS RECEIVED",sum(r["stargazerCount"] for r in repos["nodes"])),("FOLLOWERS",user["followers"]["totalCount"]),("VISIBLE CONTRIBUTIONS",calendar["totalContributions"])]
+              s=text(26,36,"GitHub activity",22,CYAN,700)+text(734,34,"@"+user["login"],13,MUTED,400,"end")
+              for idx,(label,value) in enumerate(counts):
+                  x=26+(idx%2)*359;y=55+(idx//2)*83
+                  s+=rect(x,y,349,73,PANEL,10,STROKE)
+                  s+=text(x+15,y+21,label,11,MUTED,700)
+                  s+=text(x+15,y+55,f"{value:,}",30,WHITE,700)
+              s+=text(26,232,"Source: GitHub API • Contributions: rolling 12 months",12,MUTED)
+              (out/"profile-stats.svg").write_text(svg(760,250,"GitHub statistics based on public and visible account data",s), encoding="utf-8")
+          
+              lang=Counter()
+              for r in repos["nodes"]:
+                  if not r["isFork"]:
+                      for e in r["languages"]["edges"]:
+                          lang[e["node"]["name"]]+=e["size"]
+              total=sum(lang.values())
+              colors=["#52d8f8","#4399df","#927be6","#53cba2","#e6b96a","#6d87a6"]
+              s=text(26,35,"Repository languages",22,CYAN,700)+text(26,56,"Code bytes reported by GitHub • public non-fork repositories",12,MUTED)
+              if total:
+                  top=lang.most_common(5)
+                  remaining=total-sum(v for _,v in top)
+                  if remaining: top.append(("Other",remaining))
+                  x=26
+                  for k,(name,val) in enumerate(top):
+                      w=708*val/total if k<len(top)-1 else 734-x
+                      s+=rect(f"{x:.2f}",70,f"{w:.2f}",14,colors[k],0)
+                      x+=w
+                  for i,(name,val) in enumerate(top):
+                      x=26+(i%2)*355;y=111+(i//2)*26
+                      s+=rect(x,y-10,11,11,colors[i],3)+text(x+19,y,name,13,WHITE)+text(x+315,y,f"{100*val/total:.1f}%",13,MUTED,400,"end")
+              else:
+                  s+=text(26,110,"No language data is available.",16,MUTED)
+              s+=text(26,191,"Language shares describe repositories, not skill proficiency.",12,MUTED)
+              (out/"profile-languages.svg").write_text(svg(760,207,"Language distribution in public non-fork repositories",s),encoding="utf-8")
+          
+              weeks=calendar["weeks"]
+              s=text(26,34,"Contribution activity",22,CYAN,700)+text(26,56,f'{calendar["totalContributions"]:,} visible contributions over the past 12 months',13,MUTED)
+              palette=["#14263a","#154b68","#207a99","#32b4d7","#8beaff"]
+              left=35; top=84; step=min(13,690/max(len(weeks),1))
+              # Calendar data is never fabricated. A translucent scan animates the real calendar.
+              maximum=max([day["contributionCount"] for week in weeks for day in week["contributionDays"]]+[1])
+              last_month=None
+              for i,week in enumerate(weeks):
+                  for day in week["contributionDays"]:
+                      d=day["weekday"]; count=day["contributionCount"]
+                      date_str=day["date"]
+                      if d==0:
+                          month=date.fromisoformat(date_str).strftime("%b")
+                          if month!=last_month:
+                              s+=text(left+i*step,75,month,9,MUTED)
+                              last_month=month
+                      level=0 if not count else min(4,max(1,math.ceil(4*math.sqrt(count/maximum))))
+                      s+=rect(f"{left+i*step:.2f}",top+d*step,step-2,step-2,palette[level],2)
+              if weeks:
+                  distance=step*max(0,len(weeks)-1)
+                  s+=f'<g opacity=".85"><rect x="{left-2}" y="{top-2}" width="{step+2}" height="{7*step+2}" fill="none" stroke="{CYAN}" stroke-width="1.6" rx="3"><animate attributeName="opacity" values=".5;1;.5" dur="2s" repeatCount="indefinite"/></rect><animateTransform attributeName="transform" type="translate" values="0 0;{distance:.2f} 0;0 0" dur="12s" repeatCount="indefinite"/></g>'
+              s+=text(35,201,"Less",11,MUTED)
+              for i,c in enumerate(palette):s+=rect(68+i*15,191,11,11,c,2)
+              s+=text(147,201,"More",11,MUTED)+text(724,201,"Source: GitHub contribution calendar",11,MUTED,400,"end")
+              (out/"contribution-activity.svg").write_text(svg(760,220,"Animated GitHub contribution calendar",s),encoding="utf-8")
+          
+          if __name__=="__main__":
+              render(fetch(os.environ["PROFILE_OWNER"], os.environ["GH_TOKEN"]),os.environ["OUTPUT_DIR"])
+          PY
+      - name: Publish generated images to separate branch
+        env:
+          OUTPUT_DIR: ${{ runner.temp }}/profile-activity
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet refs/remotes/origin/profile-activity; then
+            git switch -C profile-activity origin/profile-activity
+          else
+            git switch --orphan profile-activity
+          fi
+          for file in profile-stats.svg profile-languages.svg contribution-activity.svg; do
+            cp "$OUTPUT_DIR/$file" "$file"
+            git add -- "$file"
+          done
+          if git diff --cached --quiet; then
+            echo "Cards already up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh generated profile activity'
+          git push origin HEAD:refs/heads/profile-activity
